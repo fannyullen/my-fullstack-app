@@ -1,0 +1,122 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-400 p-6">
+  <div class="w-full max-w-md 
+              bg-white/20 backdrop-blur-xl
+              rounded-3xl border border-white/30
+              shadow-2xl p-8">
+
+    <h1 class="text-3xl font-bold text-center text-white">
+      Skapa konto
+    </h1>
+
+    <p class="text-center text-white/80 mt-1 mb-8">
+      Välkommen!
+    </p>
+
+    <form (ngSubmit)="register()" class="space-y-6">
+
+      <!-- Användarnamn -->
+      <div>
+        <label class="block text-sm text-white/80 mb-1">
+          Användarnamn
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          required
+          class="w-full px-4 py-2.5 rounded-xl
+                 bg-white/30 text-white placeholder-white/70
+                 border border-white/40
+                 focus:outline-none focus:ring-2 focus:ring-white/60"
+        />
+      </div>
+
+      <!-- E-post -->
+      <div>
+        <label class="block text-sm text-white/80 mb-1">
+          E-post
+        </label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          class="w-full px-4 py-2.5 rounded-xl
+                 bg-white/30 text-white placeholder-white/70
+                 border border-white/40
+                 focus:outline-none focus:ring-2 focus:ring-white/60"
+        />
+      </div>
+
+      <!-- Lösenord -->
+      <div>
+        <label class="block text-sm text-white/80 mb-1">
+          Lösenord
+        </label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          class="w-full px-4 py-2.5 rounded-xl
+                 bg-white/30 text-white placeholder-white/70
+                 border border-white/40
+                 focus:outline-none focus:ring-2 focus:ring-white/60"
+        />
+      </div>
+
+      <!-- Bekräfta lösenord -->
+      <div>
+        <label class="block text-sm text-white/80 mb-1">
+          Bekräfta lösenord
+        </label>
+        <input
+          type="password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          required
+          class="w-full px-4 py-2.5 rounded-xl
+                 bg-white/30 text-white placeholder-white/70
+                 border border-white/40
+                 focus:outline-none focus:ring-2 focus:ring-white/60"
+        />
+      </div>
+
+      <!-- Felmeddelande -->
+      <div
+        *ngIf="error"
+        class="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"
+      >
+        {{ error }}
+      </div>
+
+      <!-- Knapp -->
+      <button
+        type="submit"
+        [disabled]="loading"
+        class="w-full py-3 rounded-xl
+               bg-white/25 hover:bg-white/35
+               text-white font-semibold
+               border border-white/40
+               backdrop-blur
+               transition
+               disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        {{ loading ? 'Skapar konto...' : 'Skapa konto' }}
+      </button>
+
+    </form>
+
+    <!-- Login-länk -->
+    <p class="text-center text-sm text-white/80 mt-6">
+      Har du redan ett konto?
+      <a
+        routerLink="/login"
+        class="text-white font-semibold underline hover:text-white/90"
+      >
+        Logga in
+      </a>
+    </p>
+
+  </div>
+</div>

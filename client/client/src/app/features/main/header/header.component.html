@@ -1,0 +1,90 @@
+<header class="flex justify-between m-3">
+  <div>
+      <div class="relative flex items-center mb-2">
+          <i class="bi bi-search absolute left-3 text-white/70 pointer-events-none text-xl"></i>
+          <input
+              type="text"
+              (focus)="expanded = true"
+              (blur)="expanded = false"
+              placeholder="Sök..."
+              class="
+              transition-all duration-300 ease-in-out
+              bg-white/25 backdrop-blur-xl
+              text-white placeholder-white/70
+              border border-emerald-200/40
+              rounded-xl px-10 py-2
+              focus:outline-none focus:ring-2 focus:ring-emerald-300
+              "
+              [ngClass]="expanded ? 'w-48 opacity-100' : 'w-10 opacity-0 cursor-pointer'"
+          />
+      </div>
+      <div class="flex flex-col ml-3 gap-3">
+        <a [routerLink]="['/']"><i class="bi bi-house text-white/70 text-xl"></i></a>
+        <a [routerLink]="['/']"><i class="bi bi-chat-right-dots text-xl text-white/70 mt-6"></i></a>
+        <a [routerLink]="['/']"><i class="bi bi-people text-xl text-white/70"></i></a>
+      </div>
+  </div>
+  <div class="flex gap-4">
+
+          <button class="flex text-white transition p-2">
+            <i class="bi bi-bell text-xl"></i>
+          </button>
+
+          <!-- Profilknapp -->
+          <button
+            (click)="toggleDropdown()"
+            class="flex items-center h-12 gap-2 px-4 py-2 rounded-xl
+           bg-white/25 hover:bg-white/35
+           border border-emerald-200/40
+           text-white font-semibold
+           backdrop-blur transition"
+          >
+            <i class="bi bi-person-circle text-lg"></i>
+            {{ username }}
+            <i class="bi bi-chevron-down transition"
+              [ngClass]="dropdownOpen ? 'rotate-180' : ''"></i>
+        </button>
+  </div>
+
+  <!-- Dropdown meny -->
+  <div
+  *ngIf="dropdownOpen"
+  class="absolute right-2 top-14 mt-3 w-48
+           bg-white/20 backdrop-blur-xl
+           border border-emerald-200/40
+           rounded-2xl shadow-2xl
+           overflow-hidden z-50"
+  >
+    <a
+      [routerLink]="['/profile', userId]"
+      (click)="closeDropdown()"
+      class="flex items-center gap-3 px-4 py-3
+             text-white hover:bg-white/20 transition"
+    >
+      <i class="bi bi-person"></i>
+      Profil
+    </a>
+    <!-- INSTÄLLNINGAR -->
+    <a
+      (click)="closeDropdown()"
+      class="flex items-center gap-3 px-4 py-3
+             text-white hover:bg-white/20 transition cursor-pointer"
+    >
+      <i class="bi bi-gear"></i>
+      Inställningar
+    </a>
+
+    <!-- SEPARATOR -->
+    <div class="h-px bg-white/30"></div>
+
+    <!-- LOGGA UT -->
+    <button
+      (click)="logout()"
+      class="w-full flex items-center gap-3 px-4 py-3
+             text-left text-red-200 hover:bg-red-500/20 transition"
+    >
+      <i class="bi bi-box-arrow-right"></i>
+      Logga ut
+    </button>
+  </div>
+</header>

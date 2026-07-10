@@ -1,0 +1,38 @@
+<section>
+  <div class="flex gap-4">
+    <textarea
+      [(ngModel)]="newPost"
+      placeholder="Vad tänker du på?" class="w-full max-w-sm px-4 py-2.5 m-4 rounded-xl
+         bg-white/25 backdrop-blur-xl
+         text-white placeholder-white/70
+         border border-emerald-200/40
+         shadow-md
+         focus:outline-none focus:ring-2 focus:ring-emerald-300
+         transition"
+    ></textarea>
+
+    <button (click)="createPost()" class="px-6 py-2.5 m-8 rounded-xl
+         bg-white/25 hover:bg-white/35
+         border border-emerald-200/40
+         text-white font-semibold
+         backdrop-blur
+         shadow-lg
+         transition
+         hover:scale-[1.02] active:scale-[0.97]
+         disabled:opacity-50 disabled:cursor-not-allowed">Post</button>
+    </div>
+
+    <hr />
+
+    <div *ngFor="let post of posts">
+      <strong>{{ post.user.username }}</strong>
+      <p>{{ post.content }}</p>
+      <small>{{ post.created | date:'short' }}</small>
+
+      <button (click)="deletePost(post.id)" >
+        Radera
+      </button>
+
+      <hr />
+    </div>
+</section>
